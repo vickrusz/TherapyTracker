@@ -451,6 +451,12 @@ export default function PatientDetail() {
     }
   }
 
+  const handleProcessGait = () => {
+    const text = visitForm.quickCapture;
+
+    const distanceMatch = text.match(/(\d+)\s*ft/i);
+  };
+
   if (loading) return <p>Loading Patient...</p>;
   if (error) return <p>{error}</p>;
   if (!patient) return <p>Patient not found</p>;
@@ -686,6 +692,14 @@ export default function PatientDetail() {
               rows={3}
               style={{ width: "100%" }}
             />
+
+            <button
+              type="button"
+              onClick={handleProcessGait}
+              disabled={!visitForm.quickCapture?.trim()}
+            >
+              Populate Gait Form
+            </button>
           </div>
 
           <div style={{ marginTop: "1rem", marginBottom: "1rem" }}>
@@ -741,17 +755,29 @@ export default function PatientDetail() {
                 Neuro Re-ed / Balance
               </button>
             </div>
-
             {activeTreatmentForm === "therAct" && (
               <TherapeuticActivityForm onChange={setTherActData} />
             )}
-
             {activeTreatmentForm === "therEx" && (
               <TherapeuticExerciseForm onChange={setTherExData} />
             )}
 
             {activeTreatmentForm === "gait" && (
-              <GaitForm onChange={setGaitData} />
+              <GaitForm
+                initialGaitBouts={[
+                  {
+                    distances: ["200", "200", "200", "200"],
+                    surface: "",
+                    device: "Rolling Walker",
+                    assistLevel: "CGA",
+                    numberOfAssist: "1",
+                    seatedRestBreaks: "",
+                    standingRestBreaks: "",
+                    details: "",
+                  },
+                ]}
+                onChange={setGaitData}
+              />
             )}
 
             {activeTreatmentForm === "neuroReed" && (

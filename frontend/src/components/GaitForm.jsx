@@ -1,18 +1,21 @@
 import { useState, useEffect } from "react";
 
-export default function GaitForm({ onChange }) {
-  const [gaitBouts, setGaitBouts] = useState([
-    {
-      distances: [""],
-      surface: "",
-      device: "",
-      assistLevel: "",
-      numberOfAssist: "1",
-      seatedRestBreaks: "",
-      standingRestBreaks: "",
-      details: "",
-    },
-  ]);
+export default function GaitForm({ onChange, initialGaitBouts }) {
+  const [gaitBouts, setGaitBouts] = useState(
+    () =>
+      initialGaitBouts ?? [
+        {
+          distances: [""],
+          surface: "",
+          device: "",
+          assistLevel: "",
+          numberOfAssist: "1",
+          seatedRestBreaks: "",
+          standingRestBreaks: "",
+          details: "",
+        },
+      ]
+  );
 
   const [clinicalFocus, setClinicalFocus] = useState([]);
 
