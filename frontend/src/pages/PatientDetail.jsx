@@ -451,10 +451,22 @@ export default function PatientDetail() {
     }
   }
 
+  const normalizeClinicalText = (text) => {
+    return text.replace(/\bmowing water\b/gi, "rolling walker");
+  };
+
   const handleProcessGait = () => {
-    const text = visitForm.quickCapture;
+    const text = normalizeClinicalText(visitForm.quickCapture);
 
     const distanceMatch = text.match(/(\d+)\s*ft/i);
+
+    const deviceMatch = text.match(/\b(rolling walker|RW)\b/i);
+
+    const distance = distanceMatch ? Number(distanceMatch[1]) : null;
+
+    const device = deviceMatch ? "Rolling Walker" : null;
+
+    console.log({ distance, device });
   };
 
   if (loading) return <p>Loading Patient...</p>;
