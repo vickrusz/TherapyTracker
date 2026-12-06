@@ -76,6 +76,8 @@ export default function PatientDetail() {
   const [gaitData, setGaitData] = useState(null);
   const [neuroReedData, setNeuroReedData] = useState(null);
 
+  const [parsedGaitBouts, setParsedGaitBouts] = useState(null);
+
   useEffect(() => {
     console.log("Ther Act data received by PatientDetail:", therActData);
   }, [therActData]);
@@ -480,6 +482,19 @@ export default function PatientDetail() {
     const assistLevel = assistMatch ? assistMatch[0] : null;
 
     console.log({ distance, device, assistLevel });
+
+    setParsedGaitBouts([
+      {
+        distances: [distance !== null ? String(distance) : ""],
+        surface: "",
+        device: device ?? "",
+        assistLevel: assistLevel ?? "",
+        numberOfAssist: "1",
+        seatedRestBreaks: "",
+        standingRestBreaks: "",
+        details: "",
+      },
+    ]);
   };
 
   if (loading) return <p>Loading Patient...</p>;
@@ -789,18 +804,7 @@ export default function PatientDetail() {
 
             {activeTreatmentForm === "gait" && (
               <GaitForm
-                initialGaitBouts={[
-                  {
-                    distances: ["200", "200", "200", "200"],
-                    surface: "",
-                    device: "Rolling Walker",
-                    assistLevel: "CGA",
-                    numberOfAssist: "1",
-                    seatedRestBreaks: "",
-                    standingRestBreaks: "",
-                    details: "",
-                  },
-                ]}
+                initialGaitBouts={parsedGaitBouts}
                 onChange={setGaitData}
               />
             )}
