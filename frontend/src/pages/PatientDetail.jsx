@@ -460,13 +460,26 @@ export default function PatientDetail() {
 
     const distanceMatch = text.match(/(\d+)\s*ft/i);
 
-    const deviceMatch = text.match(/\b(rolling walker|RW)\b/i);
+    const deviceMatch = text.match(
+      /\b(rolling walker|RW|rollator|straight cane|SC)\b/i
+    );
 
+    const deviceMap = {
+      rw: "Rolling Walker",
+      "rolling walker": "Rolling Walker",
+      rollator: "Rollator",
+      sc: "Straight Cane",
+      "straight cane": "Straight Cane",
+    };
+
+    const device = deviceMatch ? deviceMap[deviceMatch[0].toLowerCase()] : null;
     const distance = distanceMatch ? Number(distanceMatch[1]) : null;
 
-    const device = deviceMatch ? "Rolling Walker" : null;
+    const assistMatch = text.match(/\b(SBA|CGA|Min\s*A|Mod\s*A|Max\s*A)\b/i);
 
-    console.log({ distance, device });
+    const assistLevel = assistMatch ? assistMatch[0] : null;
+
+    console.log({ distance, device, assistLevel });
   };
 
   if (loading) return <p>Loading Patient...</p>;
