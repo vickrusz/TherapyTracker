@@ -17,6 +17,12 @@ export default function GaitForm({ onChange, initialGaitBouts }) {
       ]
   );
 
+  useEffect(() => {
+    if (initialGaitBouts) {
+      setGaitBouts(initialGaitBouts);
+    }
+  }, [initialGaitBouts]);
+
   const [clinicalFocus, setClinicalFocus] = useState([]);
 
   const [minutes, setMinutes] = useState("");
