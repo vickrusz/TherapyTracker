@@ -460,7 +460,7 @@ export default function PatientDetail() {
   const handleProcessGait = () => {
     const text = normalizeClinicalText(visitForm.quickCapture);
 
-    const distanceMatch = text.match(/(\d+)\s*ft/i);
+    const distanceMatch = text.match(/(\d+)\s*ft(?:\s*[x×]\s*(\d+))?/i);
 
     const deviceMatch = text.match(
       /\b(rolling walker|RW|rollator|straight cane|SC)\b/i
@@ -475,17 +475,28 @@ export default function PatientDetail() {
     };
 
     const device = deviceMatch ? deviceMap[deviceMatch[0].toLowerCase()] : null;
+
     const distance = distanceMatch ? Number(distanceMatch[1]) : null;
+
+    const repetitions = distanceMatch?.[2] ? Number(distanceMatch[2]) : 1;
+
+    if (!Number.isInteger(repetitions) || repetitions < 1 || repetitions > 50) {
+      alert("Please enter between 1 and 50 repetitions.");
+      return;
+    }
 
     const assistMatch = text.match(/\b(SBA|CGA|Min\s*A|Mod\s*A|Max\s*A)\b/i);
 
     const assistLevel = assistMatch ? assistMatch[0] : null;
 
-    console.log({ distance, device, assistLevel });
+    console.log({ distance, repetitions, device, assistLevel });
 
     setParsedGaitBouts([
       {
-        distances: [distance !== null ? String(distance) : ""],
+        distances:
+          distance !== null
+            ? Array.from({ length: repetitions }, () => String(distance))
+            : [""],
         surface: "",
         device: device ?? "",
         assistLevel: assistLevel ?? "",
