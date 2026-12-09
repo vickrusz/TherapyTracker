@@ -23,7 +23,11 @@ export default function GaitForm({ onChange, initialGaitBouts }) {
     }
   }, [initialGaitBouts]);
 
-  const [clinicalFocus, setClinicalFocus] = useState([]);
+  const [clinicalFocus, setClinicalFocus] = useState([
+    "step length",
+    "foot clearance",
+    "heel strike",
+  ]);
 
   const [minutes, setMinutes] = useState("");
 
