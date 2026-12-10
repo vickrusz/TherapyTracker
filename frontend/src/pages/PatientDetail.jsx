@@ -463,15 +463,17 @@ export default function PatientDetail() {
     const distanceMatch = text.match(/(\d+)\s*ft(?:\s*[x×]\s*(\d+))?/i);
 
     const deviceMatch = text.match(
-      /\b(rolling walker|RW|rollator|straight cane|SC)\b/i
+      /\b(rolling walker|RW|rollator|roll|straight cane|SC|no\s+AD)\b/i
     );
 
     const deviceMap = {
       rw: "Rolling Walker",
       "rolling walker": "Rolling Walker",
+      roll: "Rollator",
       rollator: "Rollator",
       sc: "Straight Cane",
       "straight cane": "Straight Cane",
+      "no ad": "No assistive device",
     };
 
     const device = deviceMatch ? deviceMap[deviceMatch[0].toLowerCase()] : null;

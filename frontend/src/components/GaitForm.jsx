@@ -35,7 +35,7 @@ export default function GaitForm({ onChange, initialGaitBouts }) {
     "Rollator",
     "Rolling Walker",
     "Ustep walker",
-    "Single Point Cane",
+    "Straight Cane",
     "Quad cane",
     "No assistive device",
   ];
