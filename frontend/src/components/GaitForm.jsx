@@ -6,7 +6,7 @@ export default function GaitForm({ onChange, initialGaitBouts }) {
       initialGaitBouts ?? [
         {
           distances: [""],
-          surface: "",
+          surface: "level indoor surface",
           device: "",
           assistLevel: "",
           numberOfAssist: "1",

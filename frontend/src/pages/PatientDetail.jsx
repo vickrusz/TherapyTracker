@@ -499,7 +499,7 @@ export default function PatientDetail() {
           distance !== null
             ? Array.from({ length: repetitions }, () => String(distance))
             : [""],
-        surface: "",
+        surface: "level indoor surface",
         device: device ?? "",
         assistLevel: assistLevel ?? "",
         numberOfAssist: "1",
