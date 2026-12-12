@@ -1,12 +1,19 @@
 import { useState, useEffect } from "react";
 
-export default function TherapeuticActivityForm({ onChange }) {
+export default function TherapeuticActivityForm({ initialTherAct, onChange }) {
   const [activity, setActivity] = useState("");
   const [assistLevel, setAssistLevel] = useState("");
   const [numberOfAssist, setNumberOfAssist] = useState("1");
   const [focus, setFocus] = useState("");
   const [repetitions, setRepetitions] = useState("");
   const [minutes, setMinutes] = useState("");
+
+  useEffect(() => {
+    if (initialTherAct) {
+      setActivity(initialTherAct.activity);
+      setRepetitions(initialTherAct.repetitions);
+    }
+  }, [initialTherAct]);
 
   const activityPhrase = repetitions
     ? `${repetitions} repetitions of ${activity}`

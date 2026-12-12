@@ -77,6 +77,7 @@ export default function PatientDetail() {
   const [neuroReedData, setNeuroReedData] = useState(null);
 
   const [parsedGaitBouts, setParsedGaitBouts] = useState(null);
+  const [parsedTherAct, setParsedTherAct] = useState(null);
 
   useEffect(() => {
     console.log("Ther Act data received by PatientDetail:", therActData);
@@ -521,6 +522,24 @@ export default function PatientDetail() {
     ]);
   };
 
+  const handleProcessTherAct = () => {
+    const text = normalizeClinicalText(visitForm.quickCapture);
+
+    const activityMatch = text.match(/sit[\s-]+to[\s-]+stand/i);
+
+    const repsMatch = text.match(/sit[\s-]+to[\s-]+stand\s*[x×]\s*(\d+)/i);
+
+    const activity = activityMatch ? "Sit to stand" : "";
+    const repetitions = repsMatch ? repsMatch[1] : "";
+
+    console.log({ activity, repetitions });
+
+    setParsedTherAct({
+      activity,
+      repetitions,
+    });
+  };
+
   if (loading) return <p>Loading Patient...</p>;
   if (error) return <p>{error}</p>;
   if (!patient) return <p>Patient not found</p>;
@@ -764,6 +783,14 @@ export default function PatientDetail() {
             >
               Populate Gait Form
             </button>
+
+            <button
+              type="button"
+              onClick={handleProcessTherAct}
+              disabled={!visitForm.quickCapture?.trim()}
+            >
+              Populate Therapeutic Activity Form
+            </button>
           </div>
 
           <div style={{ marginTop: "1rem", marginBottom: "1rem" }}>
@@ -819,9 +846,14 @@ export default function PatientDetail() {
                 Neuro Re-ed / Balance
               </button>
             </div>
+
             {activeTreatmentForm === "therAct" && (
-              <TherapeuticActivityForm onChange={setTherActData} />
+              <TherapeuticActivityForm
+                initialTherAct={parsedTherAct}
+                onChange={setTherActData}
+              />
             )}
+
             {activeTreatmentForm === "therEx" && (
               <TherapeuticExerciseForm onChange={setTherExData} />
             )}
