@@ -455,7 +455,10 @@ export default function PatientDetail() {
   }
 
   const normalizeClinicalText = (text) => {
-    return text.replace(/\bmowing water\b/gi, "rolling walker");
+    return text
+      .replace(/\bmowing water\b/gi, "rolling walker")
+      .replace(/\b(\d+)\s*feet\b/gi, "$1 ft")
+      .replace(/\bcontact guard assist(?:ance)?\b/gi, "CGA");
   };
 
   const handleProcessGait = () => {
