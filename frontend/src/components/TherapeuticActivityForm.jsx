@@ -109,6 +109,7 @@ export default function TherapeuticActivityForm({ initialTherAct, onChange }) {
         <option value="mod A">mod A</option>
         <option value="mod/max A">mod/max A</option>
         <option value="max A">max A</option>
+        <option value="max/total A">max/total A</option>
         <option value="total A">total A</option>
       </select>
       <br />

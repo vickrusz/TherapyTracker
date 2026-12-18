@@ -504,7 +504,9 @@ export default function PatientDetail() {
       }
     }
 
-    const assistMatch = text.match(/\b(SBA|CGA|Min\s*A|Mod\s*A|Max\s*A)\b/i);
+    const assistMatch = text.match(
+      /\b(CGA\/SBA|min\/CGA|min\/mod\s*A|mod\/max\s*A|max\/total\s*A|Independent|Supervision|SBA|CGA|min\s*A|mod\s*A|max\s*A|total\s*A)\b/i
+    );
 
     const assistLevel = assistMatch ? assistMatch[0] : null;
 
