@@ -19,6 +19,8 @@ import TherapeuticExerciseForm from "../components/TherapeuticExerciseForm";
 import GaitForm from "../components/GaitForm";
 import NeuroReedForm from "../components/NeuroReedForm";
 
+import { parseAssistLevel } from "../utils/clinicalParsers";
+
 function getTodayDate() {
   return new Date().toISOString().split("T")[0];
 }
@@ -504,11 +506,7 @@ export default function PatientDetail() {
       }
     }
 
-    const assistMatch = text.match(
-      /\b(CGA\/SBA|min\/CGA|min\/mod\s*A|mod\/max\s*A|max\/total\s*A|Independent|Supervision|SBA|CGA|min\s*A|mod\s*A|max\s*A|total\s*A)\b/i
-    );
-
-    const assistLevel = assistMatch ? assistMatch[0] : null;
+    const assistLevel = parseAssistLevel(text);
 
     console.log({ distances, device, assistLevel });
 
